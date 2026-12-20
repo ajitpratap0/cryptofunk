@@ -2,13 +2,15 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+@AGENTS.md
+
 ## Project Overview
 
 **CryptoFunk** is a Multi-Agent AI Trading System orchestrated by Model Context Protocol (MCP). It uses LLM-powered intelligence (Claude/GPT-4) through the Bifrost gateway to coordinate specialized trading agents that analyze markets, generate strategies, and execute trades.
 
 **Key Innovation**: Instead of a monolithic trading bot, CryptoFunk orchestrates multiple AI agents - each with specialized expertise (technical analysis, order book analysis, sentiment, trend following, mean reversion, risk management) - that collaborate through MCP to make trading decisions via weighted voting and consensus.
 
-**Status**: ~75% MVP complete. Core Phases 1-9 + 11 done. January 2026 review identified 6 immediate blockers (hardcoded values, E2E tests, MCP metrics) requiring ~18h to fix before any launch. See TASKS.md "January 2026 Review" section for revamped 16-week roadmap to revenue.
+**Status**: Pre-launch. The current roadmap and blockers live in `TASKS.md`.
 
 ## Build System
 
@@ -165,7 +167,7 @@ All services use fixed ports to avoid conflicts and enable Prometheus scraping:
 
 ## Technology Stack
 
-- **Language**: Go 1.24+ (requires generics for cinar/indicator v2)
+- **Language**: Go 1.25+ (see `go.mod`; cinar/indicator v2 needs generics)
 - **MCP**: `github.com/modelcontextprotocol/go-sdk v1.0.0`
 - **LLM Gateway**: Bifrost (unified Claude/GPT-4/Gemini with failover)
 - **Exchanges**: CCXT (100+ exchanges) + Binance SDK (`github.com/adshao/go-binance/v2`)
@@ -271,7 +273,8 @@ srv.Run()  // Parses --port flag, starts HTTP on DefaultPorts["market-data"]=809
 
 **Live Trading**: Real exchange API via CCXT. Toggle in `configs/config.yaml`:
 ```yaml
-trading_mode: PAPER  # or LIVE
+trading:
+  mode: "paper"  # or "live"
 ```
 
 ## Important Conventions
